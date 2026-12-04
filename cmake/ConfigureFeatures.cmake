@@ -3,7 +3,14 @@
 
 
 
-option(ENABLE_DYNAMIC "Build with dynamic library support, if supported by the target." ON)
+# Switch 2 (libounce) builds a shared object but has no dlopen (so no libpcap
+# either, which direct-mode networking loads)
+if (NINTENDO_SWITCH2)
+    set(DEFAULT_ENABLE_DYNAMIC OFF)
+else ()
+    set(DEFAULT_ENABLE_DYNAMIC ON)
+endif ()
+option(ENABLE_DYNAMIC "Build with dynamic library support, if supported by the target." ${DEFAULT_ENABLE_DYNAMIC})
 option(ENABLE_EGL "Build with EGL support, if supported by the target." OFF)
 option(ENABLE_NETWORKING "Build with networking support, if supported by the target." ON)
 option(ENABLE_SCCACHE "Build with sccache instead of ccache, if available." OFF)
@@ -153,8 +160,7 @@ if (IOS)
     set(HAVE_COCOATOUCH ON)
 endif ()
 
-# Switch 2 (libounce) is not libnx, though its toolchain names the system the same
-if ((NINTENDO_SWITCH OR ("${CMAKE_SYSTEM_NAME}" STREQUAL "NintendoSwitch")) AND NOT NINTENDO_SWITCH2)
+if (NINTENDO_SWITCH OR ("${CMAKE_SYSTEM_NAME}" STREQUAL "NintendoSwitch"))
     set(HAVE_LIBNX ON)
     set(SWITCH ON)
     message(STATUS "Building for Nintendo Switch")
