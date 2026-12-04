@@ -15,7 +15,6 @@ jobs:
         run: |
           docker run --rm --user root -v "$PWD":/src -w /src reallibretroretroarch/libretro-build-libounce-devkitpro bash -c '
             git config --global --add safe.directory "*"
-            export OUNCE_SHARED=1
             source $DEVKITPRO/switch2vars.sh
             cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/libounce/cmake/Switch2.cmake -DOUNCE_SHARED=ON -DSWITCH2=ON -DLIBRETRO_SUFFIX=_libounce -DCMAKE_BUILD_TYPE=Release > cfg.log 2>&1; rc=$?
             grep -E "CMake (Error|Warning)|error" -A6 cfg.log | head -60
