@@ -19,6 +19,7 @@
 #include "PlatformOGLPrivate.h"
 #endif
 
+#include <Net_PCap.h> // PCAP_IF_*, formatted without direct mode too
 #ifdef HAVE_NETWORKING_DIRECT_MODE
 #include "net/pcap.hpp"
 #endif
