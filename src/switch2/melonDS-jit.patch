@@ -241,7 +241,7 @@ index 6cc06b2..eb3cc42 100644
  
  }
 diff --git a/src/ARMJIT_Memory.cpp b/src/ARMJIT_Memory.cpp
-index c64bad1..df4ca35 100644
+index c64bad1..82052e4 100644
 --- a/src/ARMJIT_Memory.cpp
 +++ b/src/ARMJIT_Memory.cpp
 @@ -16,7 +16,9 @@
@@ -304,7 +304,7 @@ index c64bad1..df4ca35 100644
              }
  
 -#ifdef __SWITCH__
-+#if defined(__SWITCH__) || defined(__SWITCH2__)
++#if defined(__SWITCH__) && !defined(__SWITCH2__)
              if (status == memstate_MappedRW)
              {
                  u32 segmentSize = offset - segmentOffset;
